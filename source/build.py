@@ -16,7 +16,7 @@ Coordinate system (mm):
   X along the axle, X=0 at the inboard (crank-side) face, +X outboard.
   Y fore-aft (body symmetric), Z platform normal. Both faces are riding faces.
 
-Outputs (design rev 2 - CoG logo windows):
+Outputs (design rev 3 - CoG badge windows + wording):
   cad/CoG_Flat_Pedal_nylon_v1_Body.step        pedal body (make 2 - L and R are identical)
   cad/CoG_Flat_Pedal_nylon_v1_EndCap.step      press-fit end cap (make 2)
   cad/CoG_Flat_Pedal_nylon_v1_FitBarrel.step   fit-test barrel: bore stack only
@@ -28,6 +28,8 @@ Outputs (design rev 2 - CoG logo windows):
 import math
 import os
 import sys
+
+import json
 
 import cadquery as cq
 
@@ -176,7 +178,55 @@ def logo_windows():
     return out
 
 
+def _logo_data():
+    with open(os.path.join(os.path.dirname(__file__), "logo_outlines.json")) as f:
+        return json.load(f)
+
+
+def badge_windows():
+    """Cookie-cutter windows: the CoG Bikes badge silhouette, BADGE_PER_SIDE each
+    side of the spine, all the same way up (as seen from above)."""
+    pts = _logo_data()["badge"]
+    ext = 2 * H_EDGE + 10
+    x0, x1 = END_RAIL_W, L - END_RAIL_W
+    pitch = (x1 - x0) / BADGE_PER_SIDE
+    out = []
+    for sy in (1, -1):
+        yc = sy * (SPINE_HALF + (HW - RAIL_W - SPINE_HALF) / 2)
+        for i in range(BADGE_PER_SIDE):
+            xc = x0 + pitch * (i + 0.5)
+            poly = [(xc + u * BADGE_W, yc + v * BADGE_W) for u, v in pts]
+            w = cq.Workplane("XY").polyline(poly).close().extrude(ext)
+            out.append(w.translate((0, 0, -H_EDGE - 5)))
+    return out
+
+
+def words_solid():
+    """'COG BIKES' traced from the logo, as cutting tools for both leading faces."""
+    d = _logo_data()
+    cap, depth = WORDS_CAP, WORDS_DEPTH
+    tool_h = depth + 1.0
+    letters = None
+    for s in d["words"]:
+        sol = cq.Workplane("XY").polyline([(u * cap, v * cap) for u, v in s["outer"]]).close().extrude(tool_h)
+        for h in s["holes"]:
+            sol = sol.cut(cq.Workplane("XY").polyline([(u * cap, v * cap) for u, v in h]).close().extrude(tool_h))
+        letters = sol if letters is None else letters.union(sol)
+    xc = (L - INBOARD_CHAMFER + 0) / 2 + INBOARD_CHAMFER / 2   # centre of the flat face
+    # front face (+Y): viewer looks along -Y, their right is -X -> mirror u
+    front = (letters.mirror("YZ").rotate((0, 0, 0), (1, 0, 0), 90)
+             .translate((xc, HW + 1.0, 0)))
+    # back face (-Y): viewer looks along +Y, their right is +X
+    back = (letters.rotate((0, 0, 0), (1, 0, 0), 90).mirror("XZ")
+            .translate((xc, -HW - 1.0, 0)))
+    return front.union(back)
+
+
 def cut_windows(body):
+    if WINDOW_STYLE == "badge":
+        for w in badge_windows():
+            body = body.cut(w)
+        return body
     if WINDOW_STYLE == "logo":
         for w in logo_windows():
             body = body.cut(w)
@@ -280,6 +330,8 @@ def make_body():
     b = cut_windows(b)
     # restore the solid spine through window area (windows never cut the spine)
     b = b.union(pins())
+    if WORDS:
+        b = b.cut(words_solid())
     b = b.cut(bore_solid(CAP_RECESS))
     return b
 

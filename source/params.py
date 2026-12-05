@@ -37,8 +37,22 @@ END_RAIL_W = 9.0          # inboard/outboard end rail width
 RIB_W = 7.0               # cross rib width
 N_RIBS = 2                # cross ribs per side of the spine (3 windows per side)
 
-# Window style: "logo" (CoG Bikes planet-and-ring, default) or "pentagon" (rev 1)
-WINDOW_STYLE = "logo"
+# Window style:
+#   "badge"    - cookie-cutter outline of the CoG Bikes badge, 3 per side (rev 3, default)
+#   "logo"     - stylised planet + ring lobes (rev 2)
+#   "pentagon" - pentagon windows with cross-ribs (rev 1)
+WINDOW_STYLE = "badge"
+BADGE_W = 28.0            # badge window width (ring tip to ring tip, along the axle)
+BADGE_PER_SIDE = 3        # badges each side of the spine (6 in total)
+
+# Wording on the leading/trailing faces, traced from the logo artwork
+# (source/extract_logo.py -> source/logo_outlines.json). Engraved, so rock strikes
+# don't knock it off. Reads correctly from in front of each face.
+WORDS = True
+WORDS_CAP = 12.5          # letter height; the flat face between the bevels is 15 mm
+WORDS_DEPTH = 0.8         # engraving depth
+
+# --- rev 2 "logo" style parameters
 # Logo windows - one planet-and-ring per side of the spine.
 # The ring is held to <= 45 deg from the axle (and the lobe tips kept sharp)
 # so every window still prints without support when the body is axle-vertical.

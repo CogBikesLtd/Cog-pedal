@@ -1,18 +1,20 @@
 # CoG Flat Pedal: concave DH flat pedal (nylon edition)
 
-**Open hardware by [COG BIKES LIMITED](NOTICE.md)** · Release **v0.1.0 (pre-release)** · Design rev **2** · 5 December 2026
+**Open hardware by [COG BIKES LIMITED](NOTICE.md)** · Release **v0.1.0 (pre-release)** · Design rev **3** · 5 December 2026
 Licence: **CERN-OHL-P-2.0** · Source: https://github.com/CogBikesLtd/cog-pedal
 
 ![CoG Flat Pedal](images/hero.png)
 
-![Top view: CoG logo windows](images/top_view.png)
+![Top view: CoG badge windows](images/top_view.png)
+
+![Front face: COG BIKES](images/front_face.png)
 
 A concave downhill flat pedal that you 3D-print in nylon. The **pins are printed as part of the body**, so there are no screw-in pins. It runs on an **off-the-shelf axle, bushing and bearing set that you can buy as spares**: the Race Face Chester (2024+) service parts. You print the body; Race Face make the parts that spin. When the printed pins wear out, print a new body and move the hardware across.
 
 > ⚠️ **SAFETY WARNING: READ FIRST**
 > A pedal is a safety-critical part. If it breaks or comes off while you're riding, you can be seriously injured or killed. This nylon edition **hasn't** been tested or certified to any standard. Its strength depends on how it's made. **You make, fit and ride it entirely at your own risk.** See [`DISCLAIMER.md`](DISCLAIMER.md). By using the files you accept it.
 
-> 🚧 **Pre-release.** Race Face don't publish the internal dimensions of the Chester axle stack, so the bore sizes in design rev 2 are **engineering estimates**. Before printing bodies, measure your kit and print the fit-test barrel: see [`docs/MEASURE_YOUR_KIT.md`](docs/MEASURE_YOUR_KIT.md).
+> 🚧 **Pre-release.** Race Face don't publish the internal dimensions of the Chester axle stack, so the bore sizes in design rev 3 are **engineering estimates**. Before printing bodies, measure your kit and print the fit-test barrel: see [`docs/MEASURE_YOUR_KIT.md`](docs/MEASURE_YOUR_KIT.md).
 
 ---
 
@@ -41,11 +43,12 @@ A concave downhill flat pedal that you 3D-print in nylon. The **pins are printed
 | Platform | **112 mm** along the axle × **108 mm** fore-aft (generic large DH size) |
 | Thickness | **18 mm** at the axle, **21 mm** at the leading edges (1.5 mm cylindrical concave per face), about 29 mm over the pin tips |
 | Pins | **10 per side**, printed, diamond section 6 → 3.6 mm, **4 mm** tall |
-| Windows | **CoG Bikes logo**: a planet-and-ring cut-out each side of the axle, with the ring at 25° to the axle |
+| Windows | **6 × CoG Bikes badge**, cookie-cutter outline traced from the logo artwork, 28 mm wide, 3 each side of the axle |
+| Wording | **COG BIKES** engraved 0.8 mm deep on both leading faces, 12.5 mm high, traced from the logo artwork (BIKES keeps its outline-letter style). Reads correctly from in front of each face |
 | Leading edges | 3 mm × 45° rock-strike bevels, top and bottom |
 | Axle thread | 9/16" × 20 TPI (Race Face Chester axle) |
 | Reversible | Yes, both faces are riding faces. Left and right bodies are identical |
-| Mass (FDM PA12, 6 walls, 45% gyroid) | Body ≈ 140 g each (≈ 155 g in PA6). Add the Race Face hardware |
+| Mass (FDM PA12, 6 walls, 45% gyroid) | Body ≈ 135 g each (≈ 150 g in PA6). Add the Race Face hardware |
 
 ## Bill of materials (one pair)
 
@@ -74,7 +77,7 @@ Only use an enclosed printer, a hardened nozzle for filled grades, and dry filam
 | Top/bottom layers | 6 |
 | Infill | **45% gyroid** |
 | Orientation | **As supplied in the STL: axle vertical, inboard (crank-side) face on the bed.** Don't rotate it. |
-| Supports | **None.** The logo windows have a pointed planet top and sharp ring tips (all ≤ 45°), the pins are diamond-section and the bore steps are 45° cones |
+| Supports | **None.** The round top of each badge window is a short unsupported arch (about Ø 16 mm). Nylon bridges it with at most a slight droop, inside the window, which is cosmetic. The pins are diamond-section and the bore steps are 45° cones |
 | Brim | 6 mm (nylon warps) |
 | Seam | Aligned, in the sharp window corners, **never on the leading-edge rails** |
 | Conditioning | After printing, leave the parts for a few days in room humidity before riding. Nylon is at its most brittle when bone dry |
@@ -115,6 +118,7 @@ Follows the Race Face Chester (2024+) service procedure. Tools: 8 mm deep socket
 - Design and documentation: **CERN Open Hardware Licence v2, Permissive** ([`LICENSE`](LICENSE), unmodified). You can make, modify and sell parts, commercially or not, as long as you keep the notices in [`NOTICE.md`](NOTICE.md) with them and mark your modifications.
 - You don't need to mark the physical parts.
 - "COG BIKES", "CoG Bikes" and the logos are trade marks of COG BIKES LIMITED. Don't sell parts as official COG BIKES products: see [`NOTICE.md`](NOTICE.md) section 7.
+- **The badge windows and the wording are the COG BIKES logo.** You can print them for your own use. **If you sell or supply parts, build the unbranded version:** set `WINDOW_STYLE = "pentagon"` and `WORDS = False` in `source/params.py`, unless COG BIKES LIMITED has given you written permission. See [`NOTICE.md`](NOTICE.md) section 7.
 - "Race Face" and "Chester" are trade marks of their respective owners. This design is made to be **compatible with** their service parts, and isn't affiliated with or endorsed by Race Face or Fox Factory.
 
 ## Support STEM education 🎓
@@ -125,7 +129,7 @@ If this design saved you money, please consider a donation or gift to a charity,
 
 | Release | Date | Design rev | Notes |
 |---|---|---|---|
-| v0.1.0 | 2026-12-05 | 2 | First pre-release, with CoG logo windows. Hardware bore dimensions are estimates pending measurement of a Race Face MY24 kit. See [`CHANGELOG.md`](CHANGELOG.md). |
+| v0.1.0 | 2026-12-05 | 3 | First pre-release, with CoG badge windows and engraved wording. Hardware bore dimensions are estimates pending measurement of a Race Face MY24 kit. See [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---
 © 2026 COG BIKES LIMITED · Company no. 15953214 · Registered in England and Wales · Registered office: 8 Waterhole Avenue, Corsham, Wiltshire, SN13 0FG · Contact: cogbikes@mail.com (the repository Issues page is not monitored)

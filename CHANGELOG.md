@@ -4,11 +4,12 @@ All notable changes to the CoG Flat Pedal design are recorded here. If you modif
 
 Format: release version · date · design revision · author.
 
-## v0.1.0 (pre-release), 2026-12-05, design rev 2, COG BIKES LIMITED
+## v0.1.0 (pre-release), 2026-12-05, design rev 3, COG BIKES LIMITED
 
-First public pre-release, nylon edition (design rev 2; rev 1 was an unreleased intermediate).
+First public pre-release, nylon edition (design rev 3; revs 1–2 were unreleased intermediates).
 
-- **Design rev 2:** the pentagon windows and cross-ribs are replaced by **CoG Bikes logo windows**, one per side of the spine. Each is a planet (Ø 23 mm, with its top pointed for printing) split by a 4 mm solid band, plus two diamond ring lobes 20 mm long on a 25° axis (the logo is about 30°; 25° keeps every window edge within 45° of the axle, so it still prints without support). The platform is now mostly solid plate, so it's stiffer, and heavier: about 140 g per body in PA12, up from about 110 g.
+- **Design rev 3:** the windows are now a cookie-cutter outline of the CoG Bikes badge, traced directly from the logo artwork (`source/extract_logo.py` → `source/logo_outlines.json`). There are 6 of them, 28 mm wide, 3 each side of the spine. **COG BIKES** is engraved 0.8 mm deep and 12.5 mm high on both leading faces, traced from the same artwork. BIKES keeps the logo's outline letters, including the inner outlines of the B's counters: lines about 0.55 mm wide with about 0.55 mm between them. Body is about 135 g in PA12. An unbranded build (`WINDOW_STYLE = "pentagon"`, `WORDS = False`) is kept for anyone who sells parts.
+- **Design rev 2 (superseded):** the pentagon windows and cross-ribs are replaced by **CoG Bikes logo windows**, one per side of the spine. Each is a planet (Ø 23 mm, with its top pointed for printing) split by a 4 mm solid band, plus two diamond ring lobes 20 mm long on a 25° axis (the logo is about 30°; 25° keeps every window edge within 45° of the axle, so it still prints without support). The platform is now mostly solid plate, so it's stiffer, and heavier: about 140 g per body in PA12, up from about 110 g.
 - **Design rev 1 (superseded):** pentagon windows with 45° roofs, 2 cross-ribs per side.
 
 - Parametric CadQuery source (`source/params.py`, `source/build.py`).
