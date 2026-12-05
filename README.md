@@ -1,16 +1,18 @@
 # CoG Flat Pedal: concave DH flat pedal (nylon edition)
 
-**Open hardware by [COG BIKES LIMITED](NOTICE.md)** · Release **v0.1.0 (pre-release)** · Design rev **1** · 5 December 2026
+**Open hardware by [COG BIKES LIMITED](NOTICE.md)** · Release **v0.1.0 (pre-release)** · Design rev **2** · 5 December 2026
 Licence: **CERN-OHL-P-2.0** · Source: https://github.com/CogBikesLtd/cog-pedal
 
 ![CoG Flat Pedal](images/hero.png)
+
+![Top view: CoG logo windows](images/top_view.png)
 
 A concave downhill flat pedal that you 3D-print in nylon. The **pins are printed as part of the body**, so there are no screw-in pins. It runs on an **off-the-shelf axle, bushing and bearing set that you can buy as spares**: the Race Face Chester (2024+) service parts. You print the body; Race Face make the parts that spin. When the printed pins wear out, print a new body and move the hardware across.
 
 > ⚠️ **SAFETY WARNING: READ FIRST**
 > A pedal is a safety-critical part. If it breaks or comes off while you're riding, you can be seriously injured or killed. This nylon edition **hasn't** been tested or certified to any standard. Its strength depends on how it's made. **You make, fit and ride it entirely at your own risk.** See [`DISCLAIMER.md`](DISCLAIMER.md). By using the files you accept it.
 
-> 🚧 **Pre-release.** Race Face don't publish the internal dimensions of the Chester axle stack, so the bore sizes in design rev 1 are **engineering estimates**. Before printing bodies, measure your kit and print the fit-test barrel: see [`docs/MEASURE_YOUR_KIT.md`](docs/MEASURE_YOUR_KIT.md).
+> 🚧 **Pre-release.** Race Face don't publish the internal dimensions of the Chester axle stack, so the bore sizes in design rev 2 are **engineering estimates**. Before printing bodies, measure your kit and print the fit-test barrel: see [`docs/MEASURE_YOUR_KIT.md`](docs/MEASURE_YOUR_KIT.md).
 
 ---
 
@@ -39,10 +41,11 @@ A concave downhill flat pedal that you 3D-print in nylon. The **pins are printed
 | Platform | **112 mm** along the axle × **108 mm** fore-aft (generic large DH size) |
 | Thickness | **18 mm** at the axle, **21 mm** at the leading edges (1.5 mm cylindrical concave per face), about 29 mm over the pin tips |
 | Pins | **10 per side**, printed, diamond section 6 → 3.6 mm, **4 mm** tall |
+| Windows | **CoG Bikes logo**: a planet-and-ring cut-out each side of the axle, with the ring at 25° to the axle |
 | Leading edges | 3 mm × 45° rock-strike bevels, top and bottom |
 | Axle thread | 9/16" × 20 TPI (Race Face Chester axle) |
 | Reversible | Yes, both faces are riding faces. Left and right bodies are identical |
-| Mass (FDM PA12, 6 walls, 45% gyroid) | Body ≈ 110 g each (≈ 125 g in PA6). Add the Race Face hardware |
+| Mass (FDM PA12, 6 walls, 45% gyroid) | Body ≈ 140 g each (≈ 155 g in PA6). Add the Race Face hardware |
 
 ## Bill of materials (one pair)
 
@@ -67,13 +70,13 @@ Only use an enclosed printer, a hardened nozzle for filled grades, and dry filam
 | Material | **PA12 / PA11** (toughest under rock strike) or **PA6/66**. PA-CF/GF gives a stiffer body but is less tough on impact. Not PLA, PETG, ABS or ASA |
 | Drying | Dry the filament before printing (typically 70–80 °C for 8 h or more) and print from a dry box |
 | Layer height | 0.20 mm |
-| Walls / perimeters | **6** (the pins and ribs come out effectively solid) |
+| Walls / perimeters | **6** (the pins come out effectively solid) |
 | Top/bottom layers | 6 |
 | Infill | **45% gyroid** |
 | Orientation | **As supplied in the STL: axle vertical, inboard (crank-side) face on the bed.** Don't rotate it. |
-| Supports | **None.** The windows have 45° roofs, the pins are diamond-section and the bore steps are 45° cones |
+| Supports | **None.** The logo windows have a pointed planet top and sharp ring tips (all ≤ 45°), the pins are diamond-section and the bore steps are 45° cones |
 | Brim | 6 mm (nylon warps) |
-| Seam | Aligned, in the window corners, **never on the leading-edge rails** |
+| Seam | Aligned, in the sharp window corners, **never on the leading-edge rails** |
 | Conditioning | After printing, leave the parts for a few days in room humidity before riding. Nylon is at its most brittle when bone dry |
 
 The full profile is in [`docs/slicer/`](docs/slicer/). The reasoning is in [`docs/PRINT_ORIENTATION.md`](docs/PRINT_ORIENTATION.md).
@@ -103,7 +106,7 @@ Follows the Race Face Chester (2024+) service procedure. Tools: 8 mm deep socket
 ## Testing before you ride
 
 - **Static:** with the pedal on the crank, stand on the outboard end and on the leading edge, with full body weight, both faces. Look for creaking, whitening or cracks.
-- **Inspect after every ride.** Check the barrel, the cross-ribs, the pin roots and the leading-edge rails. Check for play in the body.
+- **Inspect after every ride.** Check the barrel, around the logo windows, the pin roots and the leading-edge rails. Check for play in the body.
 - **Replace immediately** after a big rock strike, any visible whitening (crazing) or cracking, or when the pins are worn.
 - If you have access to a test rig, **ISO 4210-8** describes the bicycle pedal tests (static strength, impact and dynamic durability). Treat them as the target, not as something this design has passed.
 
@@ -122,7 +125,7 @@ If this design saved you money, please consider a donation or gift to a charity,
 
 | Release | Date | Design rev | Notes |
 |---|---|---|---|
-| v0.1.0 | 2026-12-05 | 1 | First pre-release. Hardware bore dimensions are estimates pending measurement of a Race Face MY24 kit. See [`CHANGELOG.md`](CHANGELOG.md). |
+| v0.1.0 | 2026-12-05 | 2 | First pre-release, with CoG logo windows. Hardware bore dimensions are estimates pending measurement of a Race Face MY24 kit. See [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---
 © 2026 COG BIKES LIMITED · Company no. 15953214 · Registered in England and Wales · Registered office: 8 Waterhole Avenue, Corsham, Wiltshire, SN13 0FG · Contact: cogbikes@mail.com (the repository Issues page is not monitored)

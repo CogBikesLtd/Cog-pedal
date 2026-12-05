@@ -1,7 +1,7 @@
 # NOTICE
 
 **CoG Flat Pedal: concave DH flat pedal, nylon edition**
-Release **v0.1.0 (pre-release)** · Design revision **1** · Released **5 December 2026**
+Release **v0.1.0 (pre-release)** · Design revision **2** · Released **5 December 2026**
 
 ---
 
@@ -51,7 +51,7 @@ If you modify and Convey this design, you must keep these Notices and **add your
 
 | Date | Modified by | Description of modification |
 |---|---|---|
-| 2026-12-05 | COG BIKES LIMITED | Original pre-release v0.1.0 (nylon edition, design rev 1). |
+| 2026-12-05 | COG BIKES LIMITED | Original pre-release v0.1.0 (nylon edition, design rev 2: CoG logo windows). |
 
 ## 6. Product marking
 

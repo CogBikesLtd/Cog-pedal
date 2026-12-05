@@ -4,14 +4,16 @@ All notable changes to the CoG Flat Pedal design are recorded here. If you modif
 
 Format: release version · date · design revision · author.
 
-## v0.1.0 (pre-release), 2026-12-05, design rev 1, COG BIKES LIMITED
+## v0.1.0 (pre-release), 2026-12-05, design rev 2, COG BIKES LIMITED
 
-First public pre-release, nylon edition.
+First public pre-release, nylon edition (design rev 2; rev 1 was an unreleased intermediate).
+
+- **Design rev 2:** the pentagon windows and cross-ribs are replaced by **CoG Bikes logo windows**, one per side of the spine. Each is a planet (Ø 23 mm, with its top pointed for printing) split by a 4 mm solid band, plus two diamond ring lobes 20 mm long on a 25° axis (the logo is about 30°; 25° keeps every window edge within 45° of the axle, so it still prints without support). The platform is now mostly solid plate, so it's stiffer, and heavier: about 140 g per body in PA12, up from about 110 g.
+- **Design rev 1 (superseded):** pentagon windows with 45° roofs, 2 cross-ribs per side.
 
 - Parametric CadQuery source (`source/params.py`, `source/build.py`).
 - Concave DH platform 112 × 108 mm: 18 mm thick at the axle, 21 mm at the leading edges, 1.5 mm cylindrical concave per face. Reversible.
 - 10 printed pins per side, diamond section (6 → 3.6 mm), 4 mm tall, with vertices on the axle and fore-aft axes so they print without support.
-- Frame: 10 mm leading and trailing rails, 9 mm end rails, 2 cross-ribs per side (about 27 mm rail spans), and windows with 45° outboard roofs.
 - 3 mm × 45° rock-strike bevels on all four leading-edge arrises. 45° inboard corner chamfers, R10 outboard corners.
 - Bore stack for the Race Face Chester MY24 axle kit (941-00-002) and rebuild kit (941-00-003): seal counterbore, DU bushing seat on a 45° cone, mid clearance bore, bearing shoulder and seat, outboard nut and socket counterbore. **Dimensions are estimates pending measurement.**
 - Press-fit printed end cap with crush ribs and a service notch.

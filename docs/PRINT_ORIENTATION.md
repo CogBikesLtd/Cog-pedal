@@ -15,7 +15,7 @@ Frame used below: **X** runs along the axle, **Y** is fore-aft, **Z** is the pla
 | Rider weight / pedalling (Z) | Platform → wings → barrel → bushing & bearing → steel axle | Wings bend about X, so stresses run along **Y** |
 | Toe/heel bias | Same path, larger lever arm | **Y** |
 | Shoe shear on pins (fore-aft & lateral) | Pins bend at the root | Along the pin axis (**Z**) |
-| Rock strike on leading edge (Y and up/down Z) | Leading rail → cross-ribs → barrel | Ribs bend in **Y**; the rail between ribs bends in **X** |
+| Rock strike on leading edge (Y and up/down Z) | Leading rail → platform plate → barrel | Plate bends in **Y**; the rail bends in **X** |
 | Strike on outboard end (X) | End rail → body | Compression in **X** |
 
 The steel axle carries the bending along the axle. The nylon barrel is supported at both ends by the bushing and the bearing, so it sees much less X-bending than you'd expect.
@@ -27,8 +27,8 @@ The steel axle carries the bending along the axle. The nylon barrel is supported
 | Layer planes | XY | **YZ** | XZ |
 | Wing bending (Y stresses) | in-plane ✅ | **in-plane ✅** | across layers ❌ |
 | Pin root bending (Z) | across layers ❌: pins snap off at a layer line | **in-plane ✅** | in-plane ✅ |
-| Rock strike: rib bending (Y) | in-plane ✅ | **in-plane ✅** | across layers ❌ |
-| Rock strike: rail between ribs (X) | in-plane ✅ | across layers ⚠️ (short spans, see below) | in-plane ✅ |
+| Rock strike: plate bending (Y) | in-plane ✅ | **in-plane ✅** | across layers ❌ |
+| Rock strike: rail bending (X) | in-plane ✅ | across layers ⚠️ (rail backed by solid plate, see below) | in-plane ✅ |
 | Bearing & bushing bores | horizontal: oval, needs supports ❌ | **vertical: round, accurate, no supports ✅** | horizontal ❌ |
 | Supports | pins + concave on the bed face ❌ | **none ✅** | bore + windows ⚠️ |
 | Bed footprint / warping | large, flat | ~88 × 19 mm end face + 6 mm brim | thin edge, tall |
@@ -37,17 +37,17 @@ The steel axle carries the bending along the axle. The nylon barrel is supported
 
 ## How the design is tuned for B
 
-- **Windows have 45° "roofs"** on the outboard end (the "house" shapes in the render). Printed upright they're self-supporting. In use they point outboard and shed mud.
+- **The CoG logo windows are shaped for printing.** The planet's top (outboard end) is turned into a 45° point, a "teardrop". The ring runs at 25° to the axle, a little flatter than the logo's ~30°, and the ring lobes are sharp diamonds. Together these keep every edge that faces the bed within 45°, so there are no bridges and no supports.
 - **Pins are diamond-section** with the vertices on ±X and ±Y. Every downward-facing pin face is at 45°, so they print without support. The sharp edges also bite the shoe. Their root runs across many layers within each layer plane.
 - **The bore stack** has 45° cones wherever a step would otherwise face down (seal → bushing → mid bore → shoulder). The bushing bottoms out on a 45° cone. The bearing seats on a flat floor that faces up in print, so it's clean.
 - **The inboard corners are 45° chamfers, not radii.** They sit on the bed, and a radius there would be an unsupported overhang. The outboard corners are radiused, which is fine at the top of the print.
-- **The one weak axis (the X-bending of the leading rail between ribs)** is handled by keeping rail spans short. Two cross-ribs give three windows per side, about 27 mm spans. The rail is 10 mm wide × 21 mm deep. The leading edges also have **3 mm 45° rock-strike bevels**, so most strikes glance off instead of hitting square.
+- **The one weak axis (the X-bending of the leading rail)** is handled by the platform itself. With the logo windows, the rail is backed by solid plate along most of its length, rather than spanning between ribs. The leading edges also have **3 mm 45° rock-strike bevels**, so most strikes glance off instead of hitting square.
 
 ## Slicer settings that matter (see `docs/slicer/`)
 
-- **6 perimeters.** The walls carry the load, and at 6 × 0.45 mm the pins and ribs come out effectively solid.
+- **6 perimeters.** The walls carry the load, and at 6 × 0.45 mm the pins come out effectively solid.
 - **45% gyroid infill.** It's isotropic and tough, and it doesn't create a weak plane.
-- **Seam: "aligned"**, so PrusaSlicer tucks it into the window corners. Never put it on the leading rails: a seam is a crack starter.
+- **Seam: "aligned"**, so PrusaSlicer tucks it into the sharp window corners. Never put it on the leading rails: a seam is a crack starter.
 - Minimal part cooling for nylon (0–20%), with 40% fan for bridges only. **Use an enclosed printer.**
 - **Dry the filament** (PA: 70–80 °C for 6–12 h) before printing. Wet nylon prints weak and stringy.
 - After printing, condition the parts: leave them a few days in normal room humidity, or a short soak in warm water. Nylon gets much tougher when it holds some moisture. Dry-as-printed nylon is at its most brittle.

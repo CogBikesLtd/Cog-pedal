@@ -37,6 +37,19 @@ END_RAIL_W = 9.0          # inboard/outboard end rail width
 RIB_W = 7.0               # cross rib width
 N_RIBS = 2                # cross ribs per side of the spine (3 windows per side)
 
+# Window style: "logo" (CoG Bikes planet-and-ring, default) or "pentagon" (rev 1)
+WINDOW_STYLE = "logo"
+# Logo windows - one planet-and-ring per side of the spine.
+# The ring is held to <= 45 deg from the axle (and the lobe tips kept sharp)
+# so every window still prints without support when the body is axle-vertical.
+LOGO_X = 56.0             # planet centre along the axle
+LOGO_TILT = 25.0          # ring angle from the axle, deg (logo is ~30; 25 keeps tips <= 45 deg)
+PLANET_R = 11.5           # planet window radius
+RING_BAND_W = 4.0         # solid band across the planet (the ring passing in front)
+PLANET_RIM = 3.5          # solid rim between planet window and ring lobes
+LOBE_LEN = 20.0           # length of each ring lobe
+LOBE_HALF_W = 3.5         # half-width of each lobe at its widest
+
 # ---------------------------------------------------------------- PINS (printed, integral)
 # Diamond section: vertices point along +/-X and +/-Y so that when the body is
 # printed axle-vertical every down-facing pin face is at 45 deg (no supports).

@@ -16,7 +16,7 @@ Coordinate system (mm):
   X along the axle, X=0 at the inboard (crank-side) face, +X outboard.
   Y fore-aft (body symmetric), Z platform normal. Both faces are riding faces.
 
-Outputs (design rev 1):
+Outputs (design rev 2 - CoG logo windows):
   cad/CoG_Flat_Pedal_nylon_v1_Body.step        pedal body (make 2 - L and R are identical)
   cad/CoG_Flat_Pedal_nylon_v1_EndCap.step      press-fit end cap (make 2)
   cad/CoG_Flat_Pedal_nylon_v1_FitBarrel.step   fit-test barrel: bore stack only
@@ -129,7 +129,58 @@ def window_profiles():
     return wins
 
 
+def logo_windows():
+    """CoG Bikes planet-and-ring windows (one per side of the spine), as XY solids.
+
+    Planet: circle, turned into a teardrop pointing +X (outboard) so its top is a
+    45 deg 'roof' in the axle-vertical print orientation, then split by a solid
+    band - the ring passing in front of the planet, as in the logo.
+    Ring lobes: two sharp diamonds on the same axis either side of the planet.
+    """
+    a = math.radians(LOGO_TILT)
+    ext = 2 * H_EDGE + 10
+    out = []
+    for sy in (1, -1):
+        yc = sy * (SPINE_HALF + (HW - RAIL_W - SPINE_HALF) / 2)
+        # +Y side ring descends towards outboard like the logo; -Y side mirrored
+        ang = -a if sy > 0 else a
+        u = (math.cos(ang), math.sin(ang))
+        n = (-u[1], u[0])
+
+        # planet teardrop: circle + 45 deg tangents to an apex on +X
+        r = PLANET_R
+        t = math.sqrt(2) / 2
+        planet = cq.Workplane("XY").center(LOGO_X, yc).circle(r).extrude(ext)
+        roof = (cq.Workplane("XY")
+                .polyline([(LOGO_X + r * t, yc + r * t), (LOGO_X + r * math.sqrt(2), yc),
+                           (LOGO_X + r * t, yc - r * t), (LOGO_X, yc)]).close().extrude(ext))
+        planet = planet.union(roof)
+        band = (cq.Workplane("XY").center(LOGO_X, yc)
+                .transformed(rotate=(0, 0, math.degrees(ang)))
+                .rect(4 * r, RING_BAND_W).extrude(ext))
+        planet = planet.cut(band)
+        out.append(planet.translate((0, 0, -H_EDGE - 5)))
+
+        # ring lobes (diamonds) on the ring axis
+        t0 = r + PLANET_RIM
+        for s in (1, -1):
+            c0 = (LOGO_X + s * u[0] * t0, yc + s * u[1] * t0)
+            c1 = (LOGO_X + s * u[0] * (t0 + LOBE_LEN), yc + s * u[1] * (t0 + LOBE_LEN))
+            cm = ((c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2)
+            pts = [c0,
+                   (cm[0] + n[0] * LOBE_HALF_W, cm[1] + n[1] * LOBE_HALF_W),
+                   c1,
+                   (cm[0] - n[0] * LOBE_HALF_W, cm[1] - n[1] * LOBE_HALF_W)]
+            lobe = cq.Workplane("XY").polyline(pts).close().extrude(ext)
+            out.append(lobe.translate((0, 0, -H_EDGE - 5)))
+    return out
+
+
 def cut_windows(body):
+    if WINDOW_STYLE == "logo":
+        for w in logo_windows():
+            body = body.cut(w)
+        return body
     for pts in window_profiles():
         prism = (
             cq.Workplane("XY")
@@ -138,7 +189,6 @@ def cut_windows(body):
             .extrude(2 * H_EDGE + 10)
             .translate((0, 0, -H_EDGE - 5))
         )
-        # 1 mm 45 deg-friendly edge break on window perimeter is left to the slicer
         body = body.cut(prism)
     return body
 

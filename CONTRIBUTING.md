@@ -20,7 +20,7 @@ Thanks for helping improve the CoG Flat Pedal. Because this is a safety-critical
 
 ## Structural changes
 
-Any change to wall thickness, pin geometry, rails, ribs, bores, bevels, print orientation or material must explain in the PR:
+Any change to wall thickness, pin geometry, rails, windows, bores, bevels, print orientation or material must explain in the PR:
 - what load case it affects (foot load, pin shear, rock strike, axle retention) and why it is at least as safe as before;
 - FEA results or physical test results where available (state the material, process and print settings);
 - printability: orientation, supports and minimum wall.
