@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.FCStd1
+*.bak
+.DS_Store
+Thumbs.db
+*.gcode
+*.3mf
